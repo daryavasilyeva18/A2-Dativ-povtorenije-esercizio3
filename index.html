@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 1 (1.3) — Дательный падеж: состояние человека</title>
+  <style>
+    :root {
+      --bg-page: #FAF7F0;
+      --bg-card: #FDFBF7;
+      --bg-white: #FFFFFF;
+      --navy: #16325C;
+      --navy-hover: #1E427A;
+      --amber: #F59E0B;
+      --amber-light: #FEF3C7;
+      --amber-border: #FDE68A;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border-soft: #E5E0D5;
+      --correct-bg: #DCFCE7;
+      --correct-border: #16A34A;
+      --correct-text: #15803D;
+      --wrong-bg: #FEE2E2;
+      --wrong-border: #DC2626;
+      --wrong-text: #B91C1C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+
+    /* Шапка (Header) */
+    header.top-bar {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(22, 50, 92, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background-color: var(--navy);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--amber);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    /* Вкладки навигации */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-page);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(22, 50, 92, 0.2);
+    }
+
+    .dict-badge {
+      background-color: var(--amber);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    /* Основной контейнер */
+    main.container {
+      max-width: 920px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    /* Баннер с инструкцией */
+    .instruction-banner {
+      background-color: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .instruction-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .route-icon {
+      width: 36px;
+      height: 36px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .instruction-text p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .instr-ru {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem !important;
+    }
+
+    .instr-it {
+      font-style: italic;
+      color: #4B5563;
+      font-size: 0.9rem;
+    }
+
+    .banner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    /* Двойная кнопка режима ввода */
+    .mode-switcher {
+      display: inline-flex;
+      background-color: #FFFFFF;
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 0.2rem;
+    }
+
+    .mode-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .global-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background-color: #FFFFFF;
+      color: var(--navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--bg-page);
+    }
+
+    .tool-btn.sound-on {
+      border-color: var(--amber);
+      background-color: #FFFBEB;
+    }
+
+    /* Основная карточка Storybook */
+    .storybook-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 6px 24px rgba(22, 50, 92, 0.06);
+    }
+
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 1.15rem;
+      line-height: 1.3;
+    }
+
+    /* Панель управления упражнением */
+    .exercise-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover {
+      background-color: var(--bg-page);
+    }
+
+    .action-btn.primary {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .action-btn.primary:hover {
+      background-color: var(--navy-hover);
+    }
+
+    /* Текст упражнения (Serif) */
+    .reading-area {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 2.25;
+      color: var(--text-main);
+    }
+
+    .sentence-row {
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed #ECE7DC;
+    }
+
+    .sentence-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .num-badge {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: var(--amber-light);
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+
+    .clickable-word {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 2px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .clickable-word:hover {
+      background-color: var(--amber-light);
+      color: var(--navy);
+    }
+
+    .hint-paren {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-left: 0.2rem;
+    }
+
+    /* Поля подстановки */
+    .blank-group {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: baseline;
+      margin: 0 0.15rem;
+    }
+
+    select.blank-select, input.blank-input {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.92rem;
+      padding: 0.2rem 0.5rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 7px;
+      background-color: #FFFFFF;
+      color: var(--navy);
+      font-weight: 600;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input.blank-input {
+      width: 155px;
+    }
+
+    select.blank-select:focus, input.blank-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(22, 50, 92, 0.12);
+    }
+
+    .is-correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+    }
+
+    .is-wrong {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+    }
+
+    .mark-icon {
+      font-family: sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-left: 0.25rem;
+    }
+
+    .mark-ok { color: var(--correct-text); }
+    .mark-err { color: var(--wrong-text); }
+
+    /* Пагинация */
+    .pagination-bar {
+      margin-top: 1.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .dots-container {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .page-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #D1D5DB;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+
+    .page-dot.active {
+      background-color: var(--navy);
+      transform: scale(1.3);
+    }
+
+    /* Вкладки Текст и Словарь */
+    .hidden {
+      display: none !important;
+    }
+
+    .dict-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .dict-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dict-lemma {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .dict-form {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .remove-word {
+      background: none;
+      border: none;
+      color: #9CA3AF;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0 0.25rem;
+    }
+
+    .remove-word:hover {
+      color: var(--wrong-text);
+    }
+
+    /* Всплывающее уведомление о добавлении в словарь */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .storybook-card {
+        padding: 1.25rem 1rem;
+      }
+      header.top-bar {
+        padding: 0.75rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя шапка -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <!-- Иконка кремля / купола -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v3"/>
+          <path d="M12 5c-3 2-4 4.5-4 7h8c0-2.5-1-5-4-7z"/>
+          <path d="M4 12h16v9H4z"/>
+          <path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
+          <path d="M2 12h20"/>
+        </svg>
+      </div>
+      <div class="brand-meta">
+        <span class="brand-kicker">ИНТЕРАКТИВНЫЙ РИДЕР • РКИ</span>
+        <span class="brand-title">Урок 1 • Дательный падеж</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Разделы">
+      <button type="button" class="tab-btn" data-tab="theory" onclick="switchTab('theory')">Текст</button>
+      <button type="button" class="tab-btn active" data-tab="tasks" onclick="switchTab('tasks')">Задания</button>
+      <button type="button" class="tab-btn" data-tab="dict" onclick="switchTab('dict')">
+        Словарь <span class="dict-badge" id="nav-dict-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Баннер с инструкцией -->
+    <section class="instruction-banner">
+      <div class="instruction-header">
+        <div class="route-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="19" r="3"/>
+            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>
+            <circle cx="18" cy="5" r="3"/>
+          </svg>
+        </div>
+        <div class="instruction-text">
+          <p class="instr-ru">Сейчас мы делаем предложения: мы читаем фразы о состоянии человека, выбираем из трёх вариантов правильную форму слова в дательном падеже или подходящее наречие и вставляем её в пропуск.</p>
+          <p class="instr-it">Ora completiamo le frasi: leggiamo le espressioni sullo stato d'animo o fisico della persona, scegliamo tra le tre opzioni la forma corretta della parola al caso dativo oppure l'avverbio adatto e la inseriamo nello spazio vuoto.</p>
+        </div>
+      </div>
+
+      <div class="banner-controls">
+        <div class="mode-switcher" role="group" aria-label="Режим выполнения">
+          <button type="button" class="mode-btn active" id="mode-select-btn" onclick="setInputMode('select')">Выбрать из списка</button>
+          <button type="button" class="mode-btn" id="mode-input-btn" onclick="setInputMode('input')">Написать</button>
+        </div>
+
+        <div class="global-tools">
+          <button type="button" class="tool-btn sound-on" id="sound-btn" onclick="toggleSound()">🔊 Звук вкл.</button>
+          <span class="tool-btn" style="cursor: default;">
+            Шрифт:
+            <button type="button" onclick="changeFont(-2)" style="border:none;background:none;font-weight:700;cursor:pointer;color:var(--navy);">A-</button>
+            <button type="button" onclick="changeFont(2)" style="border:none;background:none;font-weight:700;cursor:pointer;color:var(--navy);">A+</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 1: ТЕКСТ (Грамматическая справка 1.3) -->
+    <section class="storybook-card hidden" id="view-theory">
+      <div class="card-kicker">УРОК 1 • ПАРАГРАФ 1.3</div>
+      <h1 class="card-title">Дательный падеж при передаче информации о состоянии: «Мне холодно»</h1>
+      <div class="reading-area" id="theory-text">
+        <p>В русском языке, если речь идёт о постоянной характеристике человека, мы используем конструкцию «Субъект + прилагательное»: <em>Он скучный человек. Она интересная женщина. Он хороший, но ленивый.</em></p>
+        <p>Если речь идёт о временном состоянии человека, которое вызвано внешними обстоятельствами, мы используем конструкцию «Дательный падеж + наречие»: <em>Ему здесь скучно. Ей здесь интересно. Ему лень убирать в комнате. Мне хорошо здесь! Мне холодно.</em></p>
+        <p>На улице очень жарко, поэтому и ему жарко. На улице очень холодно, поэтому и ей холодно. Врач сказал бабушке, что завтра ей будет лучше.</p>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ЗАДАНИЯ (Основная карточка Storybook) -->
+    <section class="storybook-card" id="view-tasks">
+      <div class="card-kicker">УРОК 1 • ПАРАГРАФ 1.3 • STORYBOOK</div>
+      <h1 class="card-title">Упражнение 3. Состояние человека и окружающая среда</h1>
+
+      <!-- Панель управления упражнением -->
+      <div class="exercise-toolbar">
+        <div class="toolbar-left">
+          <span class="stat-pill" id="progress-counter">Формы: 0 / 24</span>
+          <button type="button" class="action-btn primary" onclick="checkCurrentPage()">Проверить</button>
+          <button type="button" class="action-btn" onclick="resetCurrentPage()">Сбросить</button>
+        </div>
+        <div class="toolbar-right">
+          <span class="stat-pill" id="page-indicator">Стр. 1 / 3</span>
+          <span class="stat-pill" id="toolbar-dict-counter">Словарь: 0</span>
+        </div>
+      </div>
+
+      <!-- Контейнер для предложений текущей страницы -->
+      <div class="reading-area" id="exercise-container"></div>
+
+      <!-- Постраничная навигация -->
+      <div class="pagination-bar">
+        <button type="button" class="action-btn" id="btn-prev" onclick="changePage(-1)">&lt; Назад</button>
+        <div class="dots-container" id="pagination-dots"></div>
+        <button type="button" class="action-btn" id="btn-next" onclick="changePage(1)">Вперёд &gt;</button>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: СЛОВАРЬ -->
+    <section class="storybook-card hidden" id="view-dict">
+      <div class="card-kicker">ИНТЕРАКТИВНЫЙ СЛОВАРЬ • ЛЕММАТИЗАЦИЯ</div>
+      <h1 class="card-title">Сохранённые слова из текста</h1>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: -0.5rem; margin-bottom: 1.25rem;">
+        При нажатии на любое слово в предложениях оно автоматически приводится к начальной форме и попадает в этот список.
+      </p>
+      <ul class="dict-list" id="dict-list"></ul>
+      <p id="dict-empty-msg" style="color: var(--text-muted); font-style: italic;">Словарь пока пуст. Нажмите на любое слово в тексте упражнения, чтобы добавить его сюда.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Данные упражнения: 3 страницы (всего 24 пропуска), строго по лексике Урока 1 (1.1 - 1.3)
+    const pagesData = [
+      // Страница 1
+      [
+        {
+          id: 1,
+          parts: [
+            "На улице очень жарко, поэтому ",
+            { answer: "ему", options: ["он", "его", "ему"], hint: "он" },
+            " тоже очень ",
+            { answer: "жарко", options: ["жаркий", "жарко", "жара"], hint: "состояние" },
+            "."
+          ]
+        },
+        {
+          id: 2,
+          parts: [
+            "На улице минус двадцать восемь градусов, поэтому ",
+            { answer: "ей", options: ["она", "её", "ей"], hint: "она" },
+            " очень ",
+            { answer: "холодно", options: ["холодно", "холодный", "холодная"], hint: "состояние" },
+            "."
+          ]
+        },
+        {
+          id: 3,
+          parts: [
+            "Антон три часа объяснял ",
+            { answer: "бабушке", options: ["бабушка", "бабушку", "бабушке"], hint: "бабушка" },
+            ", как работать в программе Word, потому что ей было ",
+            { answer: "трудно", options: ["трудный", "трудно", "трудная"], hint: "состояние" },
+            " понять."
+          ]
+        },
+        {
+          id: 4,
+          parts: [
+            "Вчера бабушке было ",
+            { answer: "плохо", options: ["плохой", "плохо", "плохая"], hint: "состояние" },
+            ", но врач посоветовал ",
+            { answer: "ей", options: ["её", "она", "ей"], hint: "она" },
+            " хорошее лекарство, и сегодня ей уже ",
+            { answer: "лучше", options: ["лучший", "лучше", "хороший"], hint: "состояние" },
+            "."
+          ]
+        }
+      ],
+      // Страница 2
+      [
+        {
+          id: 5,
+          parts: [
+            "Глеб отправил ",
+            { answer: "Виктории", options: ["Виктория", "Виктории", "Викторию"], hint: "Виктория" },
+            " пять сообщений, но она так и не ответила: наверное, ей ",
+            { answer: "неинтересно", options: ["неинтересный", "неинтересно", "неинтересная"], hint: "состояние" },
+            " об этом говорить."
+          ]
+        },
+        {
+          id: 6,
+          parts: [
+            "Почему Наташа решила посмотреть этот фильм? — Это я посоветовал ",
+            { answer: "ей", options: ["ей", "её", "она"], hint: "она" },
+            " посмотреть его, потому что без нас ",
+            { answer: "Наташе", options: ["Наташа", "Наташу", "Наташе"], hint: "Наташа" },
+            " было ",
+            { answer: "скучно", options: ["скучный", "скучно", "скучная"], hint: "состояние" },
+            "."
+          ]
+        },
+        {
+          id: 7,
+          parts: [
+            "Андрей, ",
+            { answer: "мне", options: ["я", "меня", "мне"], hint: "я" },
+            " очень ",
+            { answer: "жаль", options: ["жаль", "жалко", "жалкий"], hint: "сожаление" },
+            ", что мы опоздали на встречу."
+          ]
+        },
+        {
+          id: 8,
+          parts: [
+            "Виктору 32 года, и ",
+            { answer: "ему", options: ["он", "его", "ему"], hint: "он" },
+            " часто ",
+            { answer: "лень", options: ["ленивый", "лень", "лениво"], hint: "состояние" },
+            " убирать в комнате."
+          ]
+        }
+      ],
+      // Страница 3
+      [
+        {
+          id: 9,
+          parts: [
+            "Моему дедушке 71 год, и иногда ",
+            { answer: "дедушке", options: ["дедушка", "дедушку", "дедушке"], hint: "дедушка" },
+            " плохо ",
+            { answer: "слышно", options: ["слышный", "слышно", "слышать"], hint: "восприятие" },
+            ", что говорят по телефону."
+          ]
+        },
+        {
+          id: 10,
+          parts: [
+            "Теперь ",
+            { answer: "нам", options: ["мы", "нас", "нам"], hint: "мы" },
+            " всё ",
+            { answer: "понятно", options: ["понятный", "понятно", "понятная"], hint: "состояние" },
+            ", и ",
+            { answer: "студентам", options: ["студенты", "студентов", "студентам"], hint: "студенты" },
+            " здесь очень ",
+            { answer: "интересно", options: ["интересно", "интересный", "интересная"], hint: "состояние" },
+            "."
+          ]
+        },
+        {
+          id: 11,
+          parts: [
+            "Моей собаке уже 13 лет, и ",
+            { answer: "ей", options: ["она", "её", "ей"], hint: "она" },
+            " уже ",
+            { answer: "пора", options: ["пора", "время", "рано"], hint: "время действия" },
+            " спать."
+          ]
+        },
+        {
+          id: 12,
+          parts: [
+            "Ты можешь рассказать ",
+            { answer: "Николаю", options: ["Николай", "Николая", "Николаю"], hint: "Николай" },
+            " об этом, но ",
+            { answer: "ему", options: ["он", "его", "ему"], hint: "он" },
+            " абсолютно ",
+            { answer: "всё равно", options: ["всё равно", "одинаково", "равный"], hint: "безразличие" },
+            "."
+          ]
+        }
+      ]
+    ];
+
+    // Мини-словарь лемматизации для лексики Урока 1
+    const lemmaDict = {
+      "на": "на", "улице": "улица", "очень": "очень", "жарко": "жарко", "поэтому": "поэтому",
+      "тоже": "тоже", "минус": "минус", "двадцать": "двадцать", "восемь": "восемь",
+      "градусов": "градус", "антон": "Антон", "три": "три", "часа": "час", "объяснял": "объяснять",
+      "как": "как", "работать": "работать", "в": "в", "программе": "программа", "потому": "потому",
+      "что": "что", "ей": "она", "было": "быть", "понять": "понять", "вчера": "вчера",
+      "бабушке": "бабушка", "но": "но", "врач": "врач", "посоветовал": "посоветовать",
+      "хорошее": "хороший", "лекарство": "лекарство", "и": "и", "сегодня": "сегодня",
+      "уже": "уже", "глеб": "Глеб", "отправил": "отправить", "пять": "пять",
+      "сообщений": "сообщение", "она": "она", "так": "так", "не": "не", "ответила": "ответить",
+      "наверное": "наверное", "об": "об", "этом": "это", "говорить": "говорить",
+      "почему": "почему", "наташа": "Наташа", "решила": "решить", "посмотреть": "посмотреть",
+      "этот": "этот", "фильм": "фильм", "это": "это", "я": "я", "его": "он", "без": "без",
+      "нас": "мы", "андрей": "Андрей", "мы": "мы", "опоздали": "опоздать", "встречу": "встреча",
+      "виктору": "Виктор", "года": "год", "часто": "часто", "убирать": "убирать",
+      "комнате": "комната", "моему": "мой", "дедушке": "дедушка", "год": "год",
+      "иногда": "иногда", "плохо": "плохо", "говорят": "говорить", "по": "по",
+      "телефону": "телефон", "теперь": "теперь", "всё": "всё", "здесь": "здесь",
+      "моей": "мой", "собаке": "собака", "лет": "год", "спать": "спать",
+      "ты": "ты", "можешь": "мочь", "рассказать": "рассказать", "абсолютно": "абсолютно"
+    };
+
+    let currentPage = 0;
+    let inputMode = 'select'; // 'select' | 'input'
+    let soundEnabled = true;
+    let currentFontSize = 18;
+    const savedWords = new Map(); // lemma -> original word
+    const userAnswers = {}; // key: "page-sentence-blankIdx" -> value
+
+    const totalBlanks = pagesData.reduce(
+      (sum, page) => sum + page.reduce((s, item) => s + item.parts.filter(p => typeof p === 'object').length, 0),
+      0
+    );
+
+    // Звуковой синтезатор (Web Audio API — без внешних файлов)
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'ok') {
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08); // E5
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else if (type === 'err') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
+        } else if (type === 'click') {
+          osc.frequency.setValueAtTime(740, ctx.currentTime);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-btn');
+      if (soundEnabled) {
+        btn.textContent = '🔊 Звук вкл.';
+        btn.classList.add('sound-on');
+        playTone('click');
+      } else {
+        btn.textContent = '🔇 Звук выкл.';
+        btn.classList.remove('sound-on');
+      }
+    }
+
+    function changeFont(delta) {
+      currentFontSize = Math.min(28, Math.max(14, currentFontSize + delta));
+      document.documentElement.style.fontSize = currentFontSize + 'px';
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
+      document.getElementById('view-theory').classList.toggle('hidden', tabName !== 'theory');
+      document.getElementById('view-tasks').classList.toggle('hidden', tabName !== 'tasks');
+      document.getElementById('view-dict').classList.toggle('hidden', tabName !== 'dict');
+      if (tabName === 'dict') renderDictionary();
+    }
+
+    function setInputMode(mode) {
+      inputMode = mode;
+      document.getElementById('mode-select-btn').classList.toggle('active', mode === 'select');
+      document.getElementById('mode-input-btn').classList.toggle('active', mode === 'input');
+      renderPage();
+    }
+
+    function wrapClickableWords(text) {
+      return text.split(/(\s+)/).map(token => {
+        if (/^\s+$/.test(token)) return token;
+        const match = token.match(/^([^\wа-яА-ЯёЁ]*)([а-яА-ЯёЁa-zA-Z-]+)([^\wа-яА-ЯёЁ]*)$/);
+        if (!match) return token;
+        const [, pre, word, post] = match;
+        return `${pre}<span class="clickable-word" onclick="addWordToDict('${word.replace(/'/g, "\\'")}')">${word}</span>${post}`;
+      }).join('');
+    }
+
+    function lemmatize(word) {
+      const lower = word.toLowerCase();
+      if (lemmaDict[lower]) return lemmaDict[lower];
+      return lower;
+    }
+
+    function addWordToDict(word) {
+      const lemma = lemmatize(word);
+      savedWords.set(lemma, word);
+      playTone('click');
+      updateDictCounters();
+      showToast(`Добавлено в словарь: «${lemma}»`);
+    }
+
+    function updateDictCounters() {
+      const count = savedWords.size;
+      document.getElementById('nav-dict-count').textContent = count;
+      document.getElementById('toolbar-dict-counter').textContent = `Словарь: ${count}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function renderDictionary() {
+      const list = document.getElementById('dict-list');
+      const emptyMsg = document.getElementById('dict-empty-msg');
+      list.innerHTML = '';
+
+      if (savedWords.size === 0) {
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+      emptyMsg.classList.add('hidden');
+
+      savedWords.forEach((orig, lemma) => {
+        const li = document.createElement('li');
+        li.className = 'dict-item';
+        li.innerHTML = `
+          <div>
+            <div class="dict-lemma">${lemma}</div>
+            <div class="dict-form">в тексте: ${orig}</div>
+          </div>
+          <button type="button" class="remove-word" title="Удалить" onclick="removeWord('${lemma.replace(/'/g, "\\'")}')">✕</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function removeWord(lemma) {
+      savedWords.delete(lemma);
+      updateDictCounters();
+      renderDictionary();
+    }
+
+    function renderPage() {
+      const container = document.getElementById('exercise-container');
+      container.innerHTML = '';
+      const sentences = pagesData[currentPage];
+
+      sentences.forEach((sentence, sIdx) => {
+        const row = document.createElement('div');
+        row.className = 'sentence-row';
+
+        let html = `<span class="num-badge">${sentence.id}</span>`;
+        let blankIdx = 0;
+
+        sentence.parts.forEach(part => {
+          if (typeof part === 'string') {
+            html += wrapClickableWords(part);
+          } else {
+            const key = `${currentPage}-${sIdx}-${blankIdx}`;
+            const savedVal = userAnswers[key] || '';
+
+            if (inputMode === 'select') {
+              const optsHtml = part.options.map(opt =>
+                `<option value="${opt}" ${savedVal === opt ? 'selected' : ''}>${opt}</option>`
+              ).join('');
+              html += `
+                <span class="blank-group">
+                  <select class="blank-select" data-key="${key}" data-answer="${part.answer}" onchange="saveAnswer(this)">
+                    <option value="">— выбрать —</option>
+                    ${optsHtml}
+                  </select><span class="mark-icon"></span>
+                </span>
+                <span class="hint-paren">(${part.hint})</span>
+              `;
+            } else {
+              html += `
+                <span class="blank-group">
+                  <input type="text" class="blank-input" data-key="${key}" data-answer="${part.answer}" value="${savedVal}" placeholder="..." oninput="saveAnswer(this)"><span class="mark-icon"></span>
+                </span>
+                <span class="hint-paren">(${part.hint})</span>
+              `;
+            }
+            blankIdx++;
+          }
+        });
+
+        row.innerHTML = html;
+        container.appendChild(row);
+      });
+
+      document.getElementById('page-indicator').textContent = `Стр. ${currentPage + 1} / ${pagesData.length}`;
+      document.getElementById('btn-prev').disabled = currentPage === 0;
+      document.getElementById('btn-next').disabled = currentPage === pagesData.length - 1;
+      renderDots();
+      updateProgressCounter();
+    }
+
+    function saveAnswer(el) {
+      const key = el.getAttribute('data-key');
+      userAnswers[key] = el.value;
+      el.classList.remove('is-correct', 'is-wrong');
+      el.nextElementSibling.textContent = '';
+    }
+
+    function checkCurrentPage() {
+      const fields = document.querySelectorAll('#exercise-container select, #exercise-container input');
+      let allRight = true;
+
+      fields.forEach(field => {
+        const expected = field.getAttribute('data-answer').trim().toLowerCase();
+        const actual = field.value.trim().toLowerCase();
+        const mark = field.nextElementSibling;
+        field.classList.remove('is-correct', 'is-wrong');
+
+        if (actual === expected && actual !== '') {
+          field.classList.add('is-correct');
+          mark.textContent = '✓';
+          mark.className = 'mark-icon mark-ok';
+        } else {
+          field.classList.add('is-wrong');
+          mark.textContent = '✗';
+          mark.className = 'mark-icon mark-err';
+          allRight = false;
+        }
+      });
+
+      playTone(allRight ? 'ok' : 'err');
+      updateProgressCounter();
+    }
+
+    function resetCurrentPage() {
+      const fields = document.querySelectorAll('#exercise-container select, #exercise-container input');
+      fields.forEach(field => {
+        const key = field.getAttribute('data-key');
+        delete userAnswers[key];
+        field.value = '';
+        field.classList.remove('is-correct', 'is-wrong');
+        field.nextElementSibling.textContent = '';
+      });
+      updateProgressCounter();
+    }
+
+    function updateProgressCounter() {
+      let correctTotal = 0;
+      pagesData.forEach((sentences, pIdx) => {
+        sentences.forEach((sentence, sIdx) => {
+          let blankIdx = 0;
+          sentence.parts.forEach(part => {
+            if (typeof part === 'object') {
+              const key = `${pIdx}-${sIdx}-${blankIdx}`;
+              const val = (userAnswers[key] || '').trim().toLowerCase();
+              if (val === part.answer.trim().toLowerCase()) correctTotal++;
+              blankIdx++;
+            }
+          });
+        });
+      });
+      document.getElementById('progress-counter').textContent = `Формы: ${correctTotal} / ${totalBlanks}`;
+    }
+
+    function renderDots() {
+      const container = document.getElementById('pagination-dots');
+      container.innerHTML = '';
+      pagesData.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'page-dot' + (idx === currentPage ? ' active' : '');
+        dot.setAttribute('aria-label', `Страница ${idx + 1}`);
+        dot.onclick = () => {
+          currentPage = idx;
+          renderPage();
+        };
+        container.appendChild(dot);
+      });
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 0 && next < pagesData.length) {
+        currentPage = next;
+        renderPage();
+      }
+    }
+
+    // Инициализация
+    document.getElementById('theory-text').innerHTML =
+      wrapClickableWords(document.getElementById('theory-text').innerHTML);
+    renderPage();
+  </script>
+</body>
+</html>
